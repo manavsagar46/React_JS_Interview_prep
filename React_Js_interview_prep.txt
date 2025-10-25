@@ -1,0 +1,99 @@
+What is React.js?
+One-liner: React is a JavaScript library for building user interfaces, focused on composing UIs from reusable components and efficiently updating the DOM via a Virtual DOM.
+Deeper: Emphasize library, not framework — React handles the view layer. It encourages a component-based architecture where UI is split into small, reusable pieces with their own state/props. React promotes a declarative style: you describe what the UI should look like for a given state, and React handles DOM updates. You can mention ecosystem tools (React Router, state managers) but React itself focuses on rendering.
+
+What are the advantages of using React.js?
+One-liner: React provides component reusability, declarative UI, efficient updates through the Virtual DOM, a large ecosystem, and strong community support.
+Deeper: Expand on each advantage: components improve maintainability and reuse; declarative code is easier to reason about and debug; Virtual DOM + diffing provides performance gains for complex UIs; unidirectional data flow (props) simplifies data reasoning; huge ecosystem (create-react-app, Next.js, libraries) and job market. Mention SSR/SSG options (Next.js) and compatibility with mobile (React Native).
+
+How does React differ from other JavaScript frameworks?
+One-liner: React is primarily a UI library focused on the view layer with a component model and Virtual DOM; frameworks (like Angular/Vue to some extent) often include routing, DI, state management out-of-the-box.
+Deeper: Compare specifically: Angular is a full MVC framework with two-way binding and lots of built-in features; Vue sits between a framework and a library. React gives more freedom (choose your router, state manager) and emphasizes functional programming patterns. Also mention ecosystem trade-offs: React’s minimal core + ecosystem is flexible but requires assembly.
+
+What are components in React.js?
+One-liner: Components are the building blocks of a React app — JavaScript functions or classes that return UI (JSX) and encapsulate behavior, markup, and styling.
+Deeper: Two component types (functional + class). They accept inputs (props), may maintain local state, can have lifecycle (or effects). Components enable isolation and reuse; think of them like functions that map props → UI. Composition (nesting) is preferred over inheritance.
+
+Differentiate between class components and functional components.
+One-liner: Functional components are plain functions (with hooks for state/effects); class components are ES6 classes with lifecycle methods; today functional + hooks is the recommended approach.
+Deeper: Historically class components provided state (this.state) and lifecycle (componentDidMount). Hooks (useState, useEffect) give functional components the same power plus better composability and less boilerplate. Mention this binding issues in classes and that hooks enable custom hooks. If asked, explain differences in how lifecycle maps to useEffect.
+
+What are Props in React?
+One-liner: Props (properties) are immutable inputs passed from parent to child components to configure behavior or display.
+Deeper: Props are read-only inside the receiving component; used for data, callbacks, or configuration. Show quick example: <Button color="red" onClick={...} />. Mention propTypes or TypeScript types for validation/typing. Explain that props drive child rendering and are key to unidirectional data flow.
+
+What is State in React?
+One-liner: State is component-scoped data that a component can change over time to trigger re-renders.
+Deeper: For functional components use useState (or useReducer for complex logic). State changes are asynchronous (batched), so avoid reading stale values — use updater functions when depending on previous state. State should be minimal and derive as much as possible from props or other state to avoid duplication.
+
+What is the difference between Props and State?
+One-liner: Props are read-only inputs from parents; state is local, mutable data a component manages.
+Deeper: Props: immutable, controlled by parent; state: internal, mutable via setters. Props allow parent-to-child communication; state manages UI interaction (form inputs, toggles). For shared state lift it up to a common ancestor or use global state (context/Redux).
+
+What is JSX?
+One-liner: JSX is a syntax extension for JavaScript that lets you write HTML-like code inside JS to describe the UI.
+Deeper: It’s syntactic sugar that compiles to React.createElement calls. You can put expressions inside {}. Mention that JSX isn’t required but is the norm because it’s readable and composes naturally with JS logic.
+
+How does the browser read JSX?
+One-liner: Browsers don’t understand JSX directly — tools like Babel transpile JSX into React.createElement calls (pure JS) before shipping to the browser.
+Deeper: Build toolchains (Babel + Webpack or modern bundlers) convert JSX and other modern JS features into browser-compatible code. In production you'd ship plain JS bundles.
+
+What is the difference between Real DOM and Virtual DOM?
+One-liner: Real DOM is the browser’s document tree; Virtual DOM is an in-memory lightweight representation React uses to compute minimal changes to apply to the Real DOM.
+Deeper: React creates a Virtual DOM tree, diffs it against the previous Virtual DOM, computes a minimal patch, and applies only necessary updates to the Real DOM — this reduces expensive DOM operations. Explain reconciliation, keys’ role in list diffs, and that Virtual DOM helps performance for many UI patterns.
+
+What is the Shadow DOM vs Virtual DOM?
+One-liner: Shadow DOM is a browser feature for encapsulating DOM/CSS (used in Web Components); Virtual DOM is a React concept for efficient UI updates — they serve different purposes.
+Deeper: Shadow DOM creates component-level scoping and encapsulation (styles and markup hidden from global scope). Virtual DOM is a diffing layer for efficient updates. They can be used together (React can render Web Components with Shadow DOM).
+
+What is the purpose of keys in React lists?
+One-liner: Keys uniquely identify list items so React can match elements between renders and make efficient DOM updates during reconciliation.
+Deeper: Keys should be stable, unique, and predictable (prefer IDs over array indices). Wrong keys cause wrong element reuse, lost input focus, or incorrect animations. For dynamic lists with add/remove, avoid using index as key.
+
+What are fragments and why are they better than container divs?
+One-liner: Fragments (<>...</>) let you return multiple elements without adding extra nodes to the DOM, preventing unnecessary wrapper divs.
+Deeper: Useful to avoid extra DOM levels that break CSS/layout or semantics. Fragments are lighter and preserve expected DOM structure. You can use <React.Fragment key={...}> if keys are needed.
+
+What are children props in React?
+One-liner: children is a special prop that contains nested JSX passed between a component’s opening and closing tags.
+Deeper: It’s commonly used for composing components (<Modal><Form /></Modal>). children can be any renderable — element, string, function (render prop). You can inspect or transform children with React.Children utilities.
+
+What is event handling in React?
+One-liner: Event handling in React uses camelCase props (e.g., onClick) that receive functions; React handles event binding and delegates through its synthetic event system.
+Deeper: Instead of onclick="..." you pass onClick={handleClick}. You often pass event handlers from parent as props. For performance, avoid creating new handler instances unnecessarily in render — use useCallback if needed.
+
+What is synthetic event in React?
+One-liner: SyntheticEvent is React’s wrapper around native browser events that normalizes behavior across browsers and improves performance via event pooling.
+Deeper: Synthetic events have the same interface as native events but are cross-browser consistent. Older React used event pooling (reusing objects) — if you need the event asynchronously, call event.persist() (mostly obsolete in modern React). Note that modern React may have changed pooling behavior, so focus on consistent interface.
+
+How are comments written in React?
+One-liner: In JSX, use {/* comment here */}; in JS outside JSX use // or /* ... */.
+Deeper: Inside JSX you must wrap the comment in curly braces and use block-style comment. Example: <div>{/* this is a comment */}Hello</div>.
+
+What is conditional rendering in React?
+One-liner: Conditional rendering displays elements based on application state using JavaScript conditional expressions (if, ternary ? :, &&) inside JSX.
+Deeper: Examples: {isLoading ? <Spinner /> : <Content />}, {items.length && <List />}. Avoid complex logic inside JSX — extract to helper functions or compute variables above return. For routing-based conditions use routers.
+
+How can you re-render a component without using setState()?
+One-liner: You can trigger re-render by changing props, using useReducer dispatch, updating context provider value, or forcing with forceUpdate (class) — but prefer state/props changes.
+Deeper: Controlled pattern: update parent state so new props flow down. In functional components you can call dispatch from useReducer. Avoid forceUpdate in production; it’s usually a smell.
+
+Why should we not update state directly?
+One-liner: Direct mutation bypasses React’s state management, won’t trigger re-renders reliably, and breaks predictable state updates.
+Deeper: Always use setters (setState or updater from useState) or return new objects/arrays (immutability). Mutating can also break change detection and lead to subtle bugs — show example: state.items.push(x) is wrong; use setItems([...items, x]).
+
+What is create-react-app and what does it do?
+One-liner: create-react-app (CRA) is a CLI tool that bootstraps a React project with a preconfigured build setup (Webpack, Babel, dev server) so you can start coding without manual config.
+Deeper: It gives zero-config development experience with sensible defaults (dev server, hot reloading, production builds). Mention you can eject to see/modify underlying config, but usually people migrate to frameworks like Vite or Next for more features/performance.
+
+What is Babel in React.js?
+One-liner: Babel is a JavaScript compiler that transpiles modern JS and JSX into code browsers understand.
+Deeper: It transforms JSX into React.createElement and compiles ES6+ features to older syntax for compatibility. Plugins/presets (e.g., @babel/preset-react) control transforms.
+
+What is the role of Webpack in React?
+One-liner: Webpack is a module bundler that packages your React app’s JS, CSS, images into optimized bundles for development and production.
+Deeper: It resolves modules, applies loaders (Babel), supports code splitting, hot module replacement, and optimizations (minification). Modern alternatives (Vite, esbuild) are faster but Webpack still widely used.
+
+What is ReactDOM and how is it different from React?
+One-liner: react is the core library with components and hooks; react-dom contains DOM-specific methods for rendering React components into the browser (e.g., createRoot).
+Deeper: react-dom handles the bridge between React elements and the Real DOM. For web you use react-dom; for other platforms there are different renderers (e.g., react-native renderer). In React 18+ react-dom/client provides createRoot for concurrent features.
